@@ -1,6 +1,20 @@
 import { expect, it } from "vite-plus/test";
 
 import { applyThemeCss } from "./themeCss";
+import { applyThemePalette } from "./themePalette";
+
+it("loads Astra's conversation background and removes it when switching themes", () => {
+  const conversation = document.createElement("div");
+  conversation.dataset.workspaceArea = "conversation";
+  document.body.append(conversation);
+  using _probe = { [Symbol.dispose]: () => conversation.remove() };
+  using _theme = { [Symbol.dispose]: () => applyThemePalette("system") };
+
+  applyThemePalette("astra", "light");
+  expect(getComputedStyle(conversation).backgroundImage).toContain("radial-gradient");
+  applyThemePalette("grove", "light");
+  expect(getComputedStyle(conversation).backgroundImage).toBe("none");
+});
 
 it("applies theme CSS and drops every rule that would load a remote file", () => {
   const probe = document.createElement("div");

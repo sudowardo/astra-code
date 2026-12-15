@@ -1,0 +1,180 @@
+/* Astra: flight-document lettering, a star field and orbit rings behind the chat. */
+[data-chat-header],
+.chat-markdown :is(h1, h2, h3) {
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+.chat-markdown :is(h1, h2, h3) {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.dark .chat-markdown h1 {
+  color: #ff8a3d;
+}
+.dark .chat-markdown h2 {
+  color: #ffa266;
+}
+.dark .chat-markdown h3 {
+  color: #ffd2b0;
+}
+:root:not(.dark) .chat-markdown :is(h1, h2, h3) {
+  color: #c2410c;
+}
+
+/* Deep space: three tiled star layers (tile sizes that do not line up), orbit rings and a faint sun. */
+.dark [data-workspace-area="conversation"] {
+  background-image:
+    radial-gradient(1.2px 1.2px at 23px 41px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 151px 97px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 97px 171px, rgba(200, 220, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 211px 263px, rgba(255, 240, 220, 0.9), transparent),
+    radial-gradient(1px 1px at 289px 31px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 61px 337px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 401px 211px, rgba(200, 220, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 353px 389px, rgba(255, 255, 255, 0.5), transparent),
+    repeating-radial-gradient(
+      circle at 104% 112%,
+      transparent 0 179px,
+      rgba(150, 175, 215, 0.1) 179px 180px
+    ),
+    radial-gradient(circle at 104% 112%, rgba(255, 138, 61, 0.16), transparent 340px) !important;
+  background-size:
+    211px 211px,
+    211px 211px,
+    211px 211px,
+    433px 433px,
+    433px 433px,
+    433px 433px,
+    457px 457px,
+    457px 457px,
+    auto,
+    auto !important;
+}
+
+/* Flight document: only the orbit rings, in faint ink. */
+:root:not(.dark) [data-workspace-area="conversation"] {
+  background-image:
+    repeating-radial-gradient(
+      circle at 104% 112%,
+      transparent 0 179px,
+      rgba(17, 21, 28, 0.07) 179px 180px
+    ),
+    radial-gradient(circle at 104% 112%, rgba(194, 65, 12, 0.08), transparent 340px) !important;
+}
+
+/* The composer glows like an engine when it has focus. */
+.dark [data-slot="composer-host"]:not(:has([data-composer-banner-surface="attached"])):focus-within,
+.dark
+  [data-slot="composer-host"]:has([data-composer-banner-surface="attached"])
+  [data-chat-composer-main-surface="true"]:focus-within {
+  box-shadow:
+    0 0 0 1px rgba(255, 138, 61, 0.45),
+    0 0 28px rgba(255, 138, 61, 0.18) !important;
+}
+:root:not(.dark)
+  [data-slot="composer-host"]:not(:has([data-composer-banner-surface="attached"])):focus-within,
+:root:not(.dark)
+  [data-slot="composer-host"]:has([data-composer-banner-surface="attached"])
+  [data-chat-composer-main-surface="true"]:focus-within {
+  box-shadow: 0 0 0 1px rgba(194, 65, 12, 0.45) !important;
+}
+.dark [data-composer-banner-surface="attached"]:focus-within::before {
+  border-color: rgba(255, 138, 61, 0.35);
+}
+:root:not(.dark) [data-composer-banner-surface="attached"]:focus-within::before {
+  border-color: rgba(194, 65, 12, 0.35);
+}
+
+/* Links and "Working" in ion blue. */
+:root:not(.dark) {
+  --info: #1f5f99 !important;
+  --info-foreground: #1f5f99 !important;
+}
+.dark {
+  --info: #7cc4ff !important;
+  --info-foreground: #7cc4ff !important;
+}
+:root:not(.dark) ::selection {
+  background: #fbd6bf;
+  color: #11151c;
+}
+.dark ::selection {
+  background: #5a3418;
+  color: #fff4ea;
+}
+
+/* Subtle emphasis in assistant prose */
+[data-message-role="assistant"]
+  .chat-markdown
+  :is(p, li, blockquote, td)
+  strong:not(:is(a *, code *, pre *, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *)) {
+  color: #29221e;
+}
+
+.dark
+  [data-message-role="assistant"]
+  .chat-markdown
+  :is(p, li, blockquote, td)
+  strong:not(:is(a *, code *, pre *, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *)) {
+  color: #f0e9e4;
+}
+
+/* Task lists in the conversation */
+[data-work-entry-id][data-v2-item-type="todo_list"] {
+  margin-block: 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, var(--accent));
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--card) 92%, var(--accent));
+  padding: 0.25rem 0.625rem;
+}
+
+[data-work-entry-id][data-v2-item-type="todo_list"] > :first-child {
+  min-height: 2rem;
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+[data-work-entry-id][data-v2-item-type="todo_list"] > :first-child svg.lucide-list-todo {
+  color: #9a491d !important;
+}
+
+[data-work-entry-id][data-v2-item-type="todo_list"] [data-v2-item-inspector="todo_list"] > pre {
+  margin: 0 0 0.45rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.45rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Astra Task States", var(--font-sans, system-ui), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.dark [data-work-entry-id][data-v2-item-type="todo_list"] > :first-child svg.lucide-list-todo {
+  color: #ffad79 !important;
+}
+
+/* Only the three native task status symbols use this color font. */
+@font-face {
+  font-family: "Astra Task States";
+  src: url("data:font/ttf;base64,AAEAAAAMAIAAAwBAQ09MUgAOADsAAADMAAAALENQQUy5/3QUAAAA+AAAABpPUy8ydOmBGQAAARQAAABOY21hcCXeTScAAAFkAAAAPGdseWYpgy9xAAABoAAAAqZoZWFkYchDmAAABEgAAAA2aGhlYQXUAisAAASAAAAAJGhtdHgLQAEvAAAEqAAAABBsb2NhAAAEeAAABLgAAAAUbWF4cAAIAEkAAATMAAAAIG5hbWUWXy0FAAAE7AAAASJwb3N0/7gAMgAABhAAAAAgAAAAAwAAAA4AAAAgAAMAAQAAAAEAAgABAAEAAwACAAEAAQAAAAIAAQADAAIAAAADAAEAAwAAAA4AAIS4PP9LsvH/o5aK/wAAAAAC0AGQAAUAAAKKAlgAAABLAooCWAAAAV4AMgD6AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAE9SQlQAQCXJJxMDIP84AAADIADIAAAAAAABAAMAAQAAAAwABAAwAAAACAAIAAIAACXJJcsnE///AAAlySXLJxP//9o52jjY7gABAAAAAAAAAAAAAQAAAAACsgKyAAUAAAEBAQEBAQBrADoAhwEeAD7+pgFOAEH/hgEa/8L+ogADAAAAAAKyArIAFwAvAEcAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQJu//f/5v/W/8r/wf+8/7z/wf/K/9b/5v/3AAkAGgAqADYAPwBEAEQAPwA2ACoAGv+///r/7f/i/9n/0//P/8//0//Z/+L/7f/6AAYAEwAeACcALQAxADEALQAnAB4AE/+///z/9P/u/+j/4//i/+L/5P/n/+7/9P/8AAQADAASABgAHQAeAB4AHQAYABIADAFj/7z/wf/K/9b/5v/3AAkAGgAqADYAPwBEAEQAPwA2ACoAGgAJ//f/5v/W/8r/wf+8ADEALQAnAB4AEwAG//r/7f/i/9n/0//P/8//0//Z/+L/7f/6AAYAEwAeACcALQAx/+L/5P/n/+7/9P/8AAQADAASABkAHAAeAB4AHAAZABIADAAE//z/9P/u/+j/4wACAAAAAAKyArIAFwAvAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQECbv/3/+b/1v/K/8H/vP+8/8H/yv/W/+b/9wAJABoAKgA2AD8ARABEAD8ANgAqABr/v//6/+3/4v/Z/9P/z//P/9P/2f/i/+3/+gAGABMAHgAnAC0AMQAxAC0AJwAeABMBY/+8/8H/yv/W/+b/9wAJABoAKgA2AD8ARABEAD8ANgAqABoACf/3/+b/1v/K/8H/vAAxAC0AJwAeABMABv/6/+3/4v/Z/9P/z//P/9P/2f/i/+3/+gAGABMAHgAnAC0AAAABAAAAAQAAEE8cd18PPPUAAwPoAAAAAAAAAAAAAAAAAAAAAAAAAAACsgKyAAAACAACAAEAAAAAAAEAAAMg/zgAAALQAAAAHgKyAAEAAAAAAAAAAAAAAAAAAAAEAAAAAALQAAAC0ABrAtAAYgLQAGIAAAAAAAAAAAAAACwAAAGmAAACpgABAAAABABIAAMAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABgBOAAMAAQQJAAEAIgAAAAMAAQQJAAIADgAiAAMAAQQJAAMALgAwAAMAAQQJAAQAMgBeAAMAAQQJAAUAFgCQAAMAAQQJAAYALgCmAE8AcgBiAGkAdAAgAFQAYQBzAGsAIABTAHQAYQB0AGUAcwBSAGUAZwB1AGwAYQByAE8AcgBiAGkAdABUAGEAcwBrAFMAdABhAHQAZQBzAC0AUgBlAGcAdQBsAGEAcgBPAHIAYgBpAHQAIABUAGEAcwBrACAAUwB0AGEAdABlAHMAIABSAGUAZwB1AGwAYQByAFYAZQByAHMAaQBvAG4AIAAxAC4AMABPAHIAYgBpAHQAVABhAHMAawBTAHQAYQB0AGUAcwAtAFIAZQBnAHUAbABhAHIAAAADAAAAAAAA/7UAMgAAAAAAAAAAAAAAAAAAAAAAAAAA")
+    format("truetype");
+  font-display: swap;
+  unicode-range: U+25C9, U+25CB, U+2713;
+}
+
+/* Quoted excerpts inside sent messages */
+[data-user-message-bubble] [data-thread-find-ignore][data-markdown-copy]:has(> .line-clamp-2) {
+  border-inline-start: 2px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+  background: color-mix(in srgb, transparent 94%, var(--foreground)) !important;
+}
+
+[data-user-message-bubble]
+  [data-thread-find-ignore][data-markdown-copy]:has(> .line-clamp-2):hover {
+  background: color-mix(in srgb, transparent 90%, var(--foreground)) !important;
+}
+
+[data-user-message-bubble] [data-thread-find-ignore][data-markdown-copy]:has(> .line-clamp-2) mark {
+  background: color-mix(in srgb, transparent 94%, var(--foreground));
+  color: inherit;
+  font-weight: 500;
+}
