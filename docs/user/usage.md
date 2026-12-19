@@ -9,6 +9,20 @@ Track token usage, cache hit rates, estimated API-equivalent costs, and pooled s
 
 Usage aggregates history across Codex, Claude Code, Grok Build, OpenCode, Antigravity, Pi, and Muse Code from your selected environments. Estimates reflect API-equivalent rates (not your subscription bill); **Premium** shows Fast/Ultrafast surcharge, and **Other** shows unsplit provider-reported costs.
 
+On web and desktop, select **Total tokens** or **API estimate** to chart that metric. Hover over or focus **Input** for the cache breakdown or **Output** for reasoning tokens. Each card compares its value with the previous period when available. **Activity** below **Agents** shows token volume by hour for the last 24 hours and by day for longer periods. **Limits now** always refers to current quotas, not the selected period.
+
+**Sessions** counts distinct sessions per provider source with usage in the selected period, not T3 threads. Hover over or focus **Sessions** for the provider breakdown. The color strip shows token volume per day or hour, not session counts.
+
+**Top threads** ranks up to ten T3 conversations by reported main-agent input and output tokens for turns completed in the selected period. Select a title to open the conversation. Larger searches wait for **Load threads**. The ranking excludes local commands, turns without complete counts and provider history outside T3, so its totals can differ from Usage.
+
+**Cost** in Top threads uses the selected period's average prices for uncached input, cache reads, cache writes and output, by environment, agent and model. A tilde marks an estimate, not a bill. A dash means there was not enough information to price the whole conversation. Hover over or focus a row to see total tokens.
+
+**Models** ranks models by token share. The distribution groups recognizable model names by maker, not by the agent running them. Unrecognized names appear under **Others**. Select a maker to narrow the list without changing the percentages. Hover over or focus a share for cache and reasoning details.
+
+**Agents** ranks the tools running those models by total tokens. Select an agent to see only its usage, then select it again to show all agents. Hover over or focus a row to see the exact token counts and share. An asterisk marks a cost estimate that excludes some unpriced records.
+
+Choose an agent icon to narrow the chart and comparison. Select it again to clear the filter. Click a model name for its full breakdown. The 24-hour comparison loads only when you choose **Compare with previous 24 hours**. The 90-day view skips comparisons because the default retention does not cover two full periods. Cost comparisons require pricing for both periods.
+
 - **Usage access**: T3 Code reads an agent's local history only for agents you have turned on and allowed. The first time you open Usage, it asks which agents to include; change your answer per agent in **Settings → Providers → Usage access** (web/desktop). Grok Build, OpenCode Go, and Antigravity limits, Claude reset credits, and matching Claude limits to your account read the agent's sign-in, so they also wait for this permission.
 - **Retention**: Servers keep scanned usage history for **92 days** by default (preserving Claude history after Claude's 30-day cleanup). Change `usageHistoryRetentionDays` in `<t3-home>/userdata/settings.json` (e.g. `365` or `"unlimited"`; views show up to 90 days).
 - **Legacy Grok Build ACP**: Usage history stays visible for instances previously granted usage access.
@@ -31,7 +45,11 @@ Usage aggregates history across Codex, Claude Code, Grok Build, OpenCode, Antigr
 
 ## Subscription limits
 
-**Usage → Limits** pools subscription quotas per provider across connected environments and hubs (deduplicating the same account signed in on multiple machines).
+On Astra web and desktop, hover over or tap a provider icon at the bottom of the sidebar to see its limits. The ring shows the lowest remaining percentage across its limits. Select a percentage to see that period's projection, when available. Choose **Details** to inspect the account.
+
+To see all providers together, open **Usage** and press `L`, or choose **Usage limits** from the environment menu. Press `L` again to return.
+
+Limits pool subscription quotas per provider across connected environments and hubs (deduplicating the same account signed in on multiple machines).
 
 - **In chat**: Run `/usage-limits` in the composer to view the current model's snapshot without running the agent, or enable **Settings → Appearance → Thread details → Usage limits** (web/desktop). Drag the grip at an item's left edge to move it on the thread details card.
 - **Reset credits**: Click an account segment/row to inspect plan details and redeem banked Codex/Claude reset credits via **Use reset** (Claude resets unavailable on macOS Keychain logins).

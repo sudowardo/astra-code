@@ -16022,7 +16022,16 @@
   "e05df18a60c4310e": "Politique partagée",
   "1a242d5421628927": "Détermine si le travail en arrière-plan peut s’exécuter après le déclenchement d’un intervalle abonné.",
   "77fdf9a4e5c0285d": "Actualiser l’état des branches distantes en arrière-plan.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "seconde", "other": "secondes" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "seconde",
+        "other": "secondes"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalle de santé des fournisseurs",
   "bae66b38e31db722": "Actualise la disponibilité, les versions et l’état d’authentification des fournisseurs. Les mises à jour du catalogue de modèles suivent les vérifications de mise à jour des fournisseurs.",
   "4105164e21ea3baf": "Moniteur d’alimentation de l’hôte",
@@ -16346,7 +16355,6 @@
     " pour utiliser la dictée OpenRouter."
   ],
   "d7acad5dde4c1d1b": "Recherche d’une clé API…",
-  "8257030da7a4ad4e": "Modèle",
   "e3202f9db28aaf1c": [
     "Demandez à un administrateur de ",
     {
@@ -22237,46 +22245,14 @@
   "748868c96e771b99": "Sélectionnez un environnement pour voir les limites.",
   "9f69134e21a5865e": "Sélectionnez un environnement pour voir l’utilisation.",
   "451292eabe8e5d5a": [["environment"], " : ", ["error"]],
-  "fb8d1b27c581abb5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " session"],
-        "other": [["formatted"], " sessions"]
-      }
-    ]
-  ],
   "d818fe0e2e529c56": "Estimation API",
-  "5966626a3cd05f14": "Détails de l’utilisation sans prix",
-  "a9f93d88f46da966": [
-    ["share"],
-    " du coût · ",
-    ["tokens"],
-    " ",
-    [
-      "n",
-      "plural",
-      {
-        "one": "token",
-        "other": "tokens"
-      }
-    ]
-  ],
-  "537e46319d96bb6d": [["share"], " des tokens · ", ["cost"]],
-  "68fe54fc4a6d82fb": "Tokens traités par heure",
   "f1c45cccbcfd7a51": "Coût par heure",
-  "0c581a229e4b9f18": "Tokens traités par jour",
   "49d64133cd934a93": "Coût par jour",
-  "1970dd579f8318a4": "Tokens traités",
   "30337227be32fc13": "Entrée en cache",
   "75c9bfc379dc7215": "Entrée hors cache",
-  "4d2f2a8680252882": "Sortie",
   "3871b65032981a52": "Économies de cache",
-  "d31a081b889a9bd7": "Répartition de l’utilisation",
   "867635f7b1a0258b": "Heure",
   "1a0bf0162853daed": "Jour",
-  "0aa37dcd9bafb7d8": "Répartition de l’utilisation dans le temps",
   "59e2cb8caa77614c": [
     "Compté une seule fois pour les environnements qui partagent un répertoire de transcriptions : ",
     ["sources"]
@@ -22316,13 +22292,7 @@
     " enregistrements sans prix."
   ],
   "6753deea17e91bf5": "Utilisation partagée ChatGPT",
-  "b3481abb98960bd9": "Totaux",
   "8a86175b5560c0b4": "Répartition",
-  "f144193ca84271f5": "Coût",
-  "fc41173bcd7495a4": "Part",
-  "b4ae29a86f8a6ade": "Tokens",
-  "49c4cd88ca4d260a": "Aucune activité dans cette fenêtre.",
-  "0a492183a4c7bb3d": "Sans prix",
   "7853bd9e23f25bb6": "Total",
   "873ae13250e5bc5c": "Tous les environnements",
   "e051bdc6c63a0b4b": "Aucun environnement connecté.",
@@ -23528,5 +23498,41 @@
   "020d18c320e5dd3f": "Descendre",
   "f706aecb14cff5d5": ["Entrée : ", ["tokens"], ", ", ["cached"], " en cache"],
   "4dfea773d58f15a8": ["Entrée : ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]],
+  "a9346ae6fb2973e6": "Sessions",
+  "84f46bbfb6d142e3": "Entrée",
+  "0899e92869f142b6": "Total des tokens",
+  "c4ca5ba3bd6676de": "Épuisé",
+  "fc2bd993269ed3e3": ["Épuisement prévu dans ", ["duration"]],
+  "499a5b6dcad1488a": ["À ce rythme, il restera ", ["remaining"], " % à la réinitialisation"],
+  "213c490b6958a275": "Rythme horaire",
+  "97a248caa9b0e32e": "Rythme quotidien",
+  "9b224856af5bcf72": "Consommation moyenne du début de la période au dernier relevé.",
+  "59f0924692352b7e": "Idéal",
+  "f4b78d5021cfa45d": "Rythme répartissant le quota uniformément sur la période.",
+  "f2fedc12e936dbc5": "Soutenable",
+  "d4982688307c2e00": "Rythme moyen maximal depuis le dernier relevé pour tenir jusqu’à la réinitialisation.",
+  "0328c53c6454ce91": "À risque",
+  "0d7cecfb8873b6c3": "En bonne voie",
+  "f4425e923765f921": "Limites actuelles",
+  "e9cf26974cf5da5e": "Heures actives",
+  "9064e4d7d19a2d66": "Jours actifs",
+  "2f38cfc1dcf7a766": "Tokens par heure",
+  "fda19138319ca5ec": "Tokens par jour",
+  "cb7dc685fc404404": "Moyenne horaire",
+  "f2f0613d6b86e8c5": "Moyenne par jour",
+  "3e38a1728bc3bed7": "Raisonnement",
+  "262be1dd6a9b9b88": "Période précédente",
+  "eed60eeb52660882": "Masquer la comparaison",
+  "6d25f5ffa11ab2ee": "Comparer aux 24 heures précédentes",
+  "28d16dab7afc30c8": "Pic",
+  "357930f677a60e45": "La consommation de jetons a augmenté, mais le coût estimé a baissé.",
+  "6a46665bf291e113": "Part",
+  "8d06a816dd059bfb": "Aucun token utilisé sur cette période.",
+  "cdf7da8453321528": "Google",
+  "a89d7e8f81b14d7f": "Fils les plus consommateurs",
+  "0b57e36c9a2d3cd2": "Charger les fils",
+  "331b85ef6987137f": "Certains fils n’ont pas pu être chargés.",
+  "6ae24721fb7b511a": "Les tours sans décompte complet des jetons sont exclus.",
+  "0eb8bb054b4f68f3": "Aucun fil avec des jetons enregistrés sur cette période."
 }

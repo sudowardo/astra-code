@@ -16011,7 +16011,16 @@
   "e05df18a60c4310e": "Gemeinsame Richtlinie",
   "1a242d5421628927": "Steuert, ob Hintergrundarbeit laufen darf, nachdem ein abonniertes Intervall ausgelöst wurde.",
   "77fdf9a4e5c0285d": "Status der Remote-Branches im Hintergrund aktualisieren.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "Sekunde", "other": "Sekunden" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall für Anbieterzustand",
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "4105164e21ea3baf": "Energiemonitor des Hosts",
@@ -16341,7 +16350,6 @@
     ", um OpenRouter-Diktat zu nutzen."
   ],
   "d7acad5dde4c1d1b": "Es wird nach einem API-Schlüssel gesucht…",
-  "8257030da7a4ad4e": "Modell",
   "e3202f9db28aaf1c": [
     "Bitte einen Administrator auf ",
     {
@@ -22210,46 +22218,14 @@
   "748868c96e771b99": "Wähle eine Umgebung, um Limits zu sehen.",
   "9f69134e21a5865e": "Wähle eine Umgebung, um die Nutzung zu sehen.",
   "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
-  "fb8d1b27c581abb5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " Sitzung"],
-        "other": [["formatted"], " Sitzungen"]
-      }
-    ]
-  ],
   "d818fe0e2e529c56": "API-Schätzung",
-  "5966626a3cd05f14": "Details zur Nutzung ohne Preis",
-  "a9f93d88f46da966": [
-    ["share"],
-    " der Kosten · ",
-    ["tokens"],
-    " ",
-    [
-      "n",
-      "plural",
-      {
-        "one": "Token",
-        "other": "Tokens"
-      }
-    ]
-  ],
-  "537e46319d96bb6d": [["share"], " der Tokens · ", ["cost"]],
-  "68fe54fc4a6d82fb": "Verarbeitete Tokens pro Stunde",
   "f1c45cccbcfd7a51": "Kosten pro Stunde",
-  "0c581a229e4b9f18": "Verarbeitete Tokens pro Tag",
   "49d64133cd934a93": "Kosten pro Tag",
-  "1970dd579f8318a4": "Verarbeitete Tokens",
   "30337227be32fc13": "Gecachte Eingabe",
-  "75c9bfc379dc7215": "Nicht gecachte Eingabe",
-  "4d2f2a8680252882": "Ausgabe",
+  "75c9bfc379dc7215": "Eingabe ohne Cache",
   "3871b65032981a52": "Cache-Ersparnis",
-  "d31a081b889a9bd7": "Nutzungsaufschlüsselung",
   "867635f7b1a0258b": "Stunde",
   "1a0bf0162853daed": "Tag",
-  "0aa37dcd9bafb7d8": "Nutzungsaufschlüsselung nach Zeit",
   "59e2cb8caa77614c": [
     "Einmal gezählt über Umgebungen mit gemeinsamem Transkriptverzeichnis: ",
     ["sources"]
@@ -22289,13 +22265,7 @@
     " Einträge ohne Preis aus."
   ],
   "6753deea17e91bf5": "Geteilte ChatGPT-Nutzung",
-  "b3481abb98960bd9": "Summen",
   "8a86175b5560c0b4": "Aufschlüsselung",
-  "f144193ca84271f5": "Kosten",
-  "fc41173bcd7495a4": "Anteil",
-  "b4ae29a86f8a6ade": "Tokens",
-  "49c4cd88ca4d260a": "Keine Aktivität in diesem Zeitraum.",
-  "0a492183a4c7bb3d": "Ohne Preis",
   "7853bd9e23f25bb6": "Gesamt",
   "873ae13250e5bc5c": "Alle Umgebungen",
   "e051bdc6c63a0b4b": "Keine Umgebungen verbunden.",
@@ -23491,5 +23461,41 @@
   "020d18c320e5dd3f": "Nach unten",
   "f706aecb14cff5d5": ["Eingabe: ", ["tokens"], ", ", ["cached"], " im Cache"],
   "4dfea773d58f15a8": ["Eingabe: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]],
+  "a9346ae6fb2973e6": "Sitzungen",
+  "84f46bbfb6d142e3": "Eingabe",
+  "0899e92869f142b6": "Tokens insgesamt",
+  "c4ca5ba3bd6676de": "Aufgebraucht",
+  "fc2bd993269ed3e3": ["Voraussichtlich aufgebraucht in ", ["duration"]],
+  "499a5b6dcad1488a": ["Bei diesem Tempo bleiben beim Zurücksetzen ", ["remaining"], " % übrig"],
+  "213c490b6958a275": "Pro Stunde",
+  "97a248caa9b0e32e": "Pro Tag",
+  "9b224856af5bcf72": "Durchschnittsverbrauch vom Beginn bis zur letzten Messung.",
+  "59f0924692352b7e": "Ideal",
+  "f4b78d5021cfa45d": "Gleichmäßige Verteilung des gesamten Kontingents über den Zeitraum.",
+  "f2fedc12e936dbc5": "Nachhaltig",
+  "d4982688307c2e00": "Höchster Durchschnittsverbrauch ab der letzten Messung, bei dem das Kontingent bis zum Zurücksetzen reicht.",
+  "0328c53c6454ce91": "Gefährdet",
+  "0d7cecfb8873b6c3": "Im Plan",
+  "f4425e923765f921": "Aktuelle Limits",
+  "e9cf26974cf5da5e": "Aktive Stunden",
+  "9064e4d7d19a2d66": "Aktive Tage",
+  "2f38cfc1dcf7a766": "Tokens pro Stunde",
+  "fda19138319ca5ec": "Tokens pro Tag",
+  "cb7dc685fc404404": "Stundenschnitt",
+  "f2f0613d6b86e8c5": "Tagesschnitt",
+  "3e38a1728bc3bed7": "Denkprozess",
+  "262be1dd6a9b9b88": "Vorheriger Zeitraum",
+  "eed60eeb52660882": "Vergleich ausblenden",
+  "6d25f5ffa11ab2ee": "Mit den vorherigen 24 Stunden vergleichen",
+  "28d16dab7afc30c8": "Spitze",
+  "357930f677a60e45": "Der Tokenverbrauch stieg, während die geschätzten Kosten sanken.",
+  "6a46665bf291e113": "Anteil",
+  "8d06a816dd059bfb": "Kein Tokenverbrauch in diesem Zeitraum.",
+  "cdf7da8453321528": "Google",
+  "a89d7e8f81b14d7f": "Threads mit den meisten Tokens",
+  "0b57e36c9a2d3cd2": "Threads laden",
+  "331b85ef6987137f": "Einige Threads konnten nicht geladen werden.",
+  "6ae24721fb7b511a": "Durchläufe ohne vollständige Tokenanzahl sind ausgeschlossen.",
+  "0eb8bb054b4f68f3": "Keine Threads mit erfassten Tokens in diesem Zeitraum."
 }

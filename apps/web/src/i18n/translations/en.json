@@ -15751,7 +15751,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -16072,7 +16081,6 @@
     " to use OpenRouter dictation."
   ],
   "d7acad5dde4c1d1b": "Checking for an API key…",
-  "8257030da7a4ad4e": "Model",
   "e3202f9db28aaf1c": [
     "Ask an administrator on ",
     {
@@ -21850,46 +21858,14 @@
   "748868c96e771b99": "Select an environment to see limits.",
   "9f69134e21a5865e": "Select an environment to see usage.",
   "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
-  "fb8d1b27c581abb5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " session"],
-        "other": [["formatted"], " sessions"]
-      }
-    ]
-  ],
   "d818fe0e2e529c56": "API estimate",
-  "5966626a3cd05f14": "Unpriced usage details",
-  "a9f93d88f46da966": [
-    ["share"],
-    " of cost · ",
-    ["tokens"],
-    " ",
-    [
-      "n",
-      "plural",
-      {
-        "one": "token",
-        "other": "tokens"
-      }
-    ]
-  ],
-  "537e46319d96bb6d": [["share"], " of tokens · ", ["cost"]],
-  "68fe54fc4a6d82fb": "Hourly processed tokens",
   "f1c45cccbcfd7a51": "Hourly cost",
-  "0c581a229e4b9f18": "Daily processed tokens",
   "49d64133cd934a93": "Daily cost",
-  "1970dd579f8318a4": "Processed tokens",
   "30337227be32fc13": "Cached input",
   "75c9bfc379dc7215": "Uncached input",
-  "4d2f2a8680252882": "Output",
   "3871b65032981a52": "Cache savings",
-  "d31a081b889a9bd7": "Usage breakdown",
   "867635f7b1a0258b": "Hour",
   "1a0bf0162853daed": "Day",
-  "0aa37dcd9bafb7d8": "Usage breakdown by time",
   "59e2cb8caa77614c": [
     "Counted once across environments sharing a transcript directory: ",
     ["sources"]
@@ -21929,13 +21905,7 @@
     " unpriced records."
   ],
   "6753deea17e91bf5": "ChatGPT shared usage",
-  "b3481abb98960bd9": "Totals",
   "8a86175b5560c0b4": "Breakdown",
-  "f144193ca84271f5": "Cost",
-  "fc41173bcd7495a4": "Share",
-  "b4ae29a86f8a6ade": "Tokens",
-  "49c4cd88ca4d260a": "No activity in this window.",
-  "0a492183a4c7bb3d": "Unpriced",
   "7853bd9e23f25bb6": "Total",
   "873ae13250e5bc5c": "All environments",
   "e051bdc6c63a0b4b": "No environments connected.",
@@ -23121,5 +23091,41 @@
   "020d18c320e5dd3f": "Move down",
   "f706aecb14cff5d5": ["Input: ", ["tokens"], ", ", ["cached"], " cached"],
   "4dfea773d58f15a8": ["Input: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Output: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Output: ", ["tokens"]],
+  "a9346ae6fb2973e6": "Sessions",
+  "84f46bbfb6d142e3": "Input",
+  "0899e92869f142b6": "Total tokens",
+  "c4ca5ba3bd6676de": "Exhausted",
+  "fc2bd993269ed3e3": ["Estimated depletion in ", ["duration"]],
+  "499a5b6dcad1488a": ["At this pace, ", ["remaining"], "% left at reset"],
+  "213c490b6958a275": "Hourly pace",
+  "97a248caa9b0e32e": "Daily pace",
+  "9b224856af5bcf72": "Average usage from the start of the period to the last reading.",
+  "59f0924692352b7e": "Ideal",
+  "f4b78d5021cfa45d": "Pace that spreads the full quota evenly across the period.",
+  "f2fedc12e936dbc5": "Sustainable",
+  "d4982688307c2e00": "Maximum average pace from the last reading until reset without running out early.",
+  "0328c53c6454ce91": "At risk",
+  "0d7cecfb8873b6c3": "On track",
+  "f4425e923765f921": "Limits now",
+  "e9cf26974cf5da5e": "Active hours",
+  "9064e4d7d19a2d66": "Active days",
+  "2f38cfc1dcf7a766": "Tokens by hour",
+  "fda19138319ca5ec": "Tokens by day",
+  "cb7dc685fc404404": "Hourly average",
+  "f2f0613d6b86e8c5": "Daily average",
+  "3e38a1728bc3bed7": "Reasoning",
+  "262be1dd6a9b9b88": "Previous period",
+  "eed60eeb52660882": "Hide comparison",
+  "6d25f5ffa11ab2ee": "Compare with previous 24 hours",
+  "28d16dab7afc30c8": "Peak",
+  "357930f677a60e45": "Token usage increased while estimated cost fell.",
+  "6a46665bf291e113": "Share",
+  "8d06a816dd059bfb": "No token usage in this period.",
+  "cdf7da8453321528": "Google",
+  "a89d7e8f81b14d7f": "Top threads",
+  "0b57e36c9a2d3cd2": "Load threads",
+  "331b85ef6987137f": "Some threads could not be loaded.",
+  "6ae24721fb7b511a": "Some turns have no token counts and are excluded.",
+  "0eb8bb054b4f68f3": "No threads with reported tokens in this period."
 }

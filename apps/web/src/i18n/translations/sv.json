@@ -15867,7 +15867,16 @@
   "e05df18a60c4310e": "Delad policy",
   "1a242d5421628927": "Styr om bakgrundsarbete får köras efter att ett prenumererat intervall har utlösts.",
   "77fdf9a4e5c0285d": "Uppdatera status för fjärrgrenar i bakgrunden.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "sekund", "other": "sekunder" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "sekund",
+        "other": "sekunder"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall för leverantörshälsa",
   "bae66b38e31db722": "Uppdatera leverantörernas tillgänglighet, versioner och autentiseringsstatus. Uppdateringar av modellkatalogen följer leverantörens uppdateringskontroller.",
   "4105164e21ea3baf": "Strömövervakning av värd",
@@ -16187,7 +16196,6 @@
     " för att använda diktering med OpenRouter."
   ],
   "d7acad5dde4c1d1b": "Söker efter en API-nyckel…",
-  "8257030da7a4ad4e": "Modell",
   "e3202f9db28aaf1c": [
     "Be en administratör på ",
     {
@@ -21998,33 +22006,14 @@
   "748868c96e771b99": "Välj en miljö för att se gränser.",
   "9f69134e21a5865e": "Välj en miljö för att se användning.",
   "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
-  "fb8d1b27c581abb5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " session"],
-        "other": [["formatted"], " sessioner"]
-      }
-    ]
-  ],
   "d818fe0e2e529c56": "API-uppskattning",
-  "5966626a3cd05f14": "Detaljer om användning utan pris",
-  "a9f93d88f46da966": [["share"], " av kostnaden · ", ["tokens"], " token"],
-  "537e46319d96bb6d": [["share"], " av token · ", ["cost"]],
-  "68fe54fc4a6d82fb": "Bearbetade token per timme",
   "f1c45cccbcfd7a51": "Kostnad per timme",
-  "0c581a229e4b9f18": "Bearbetade token per dag",
   "49d64133cd934a93": "Kostnad per dag",
-  "1970dd579f8318a4": "Bearbetade token",
   "30337227be32fc13": "Cachad indata",
-  "75c9bfc379dc7215": "Ej cachad indata",
-  "4d2f2a8680252882": "Utdata",
+  "75c9bfc379dc7215": "Indata utan cache",
   "3871b65032981a52": "Cachebesparingar",
-  "d31a081b889a9bd7": "Användningsfördelning",
   "867635f7b1a0258b": "Timme",
   "1a0bf0162853daed": "Dag",
-  "0aa37dcd9bafb7d8": "Användningsfördelning över tid",
   "59e2cb8caa77614c": ["Räknas en gång för miljöer som delar en transkriptkatalog: ", ["sources"]],
   "5758f87ffa26c1a3": [
     [
@@ -22061,13 +22050,7 @@
     " poster utan pris."
   ],
   "6753deea17e91bf5": "Delad användning i ChatGPT",
-  "b3481abb98960bd9": "Totalt",
   "8a86175b5560c0b4": "Fördelning",
-  "f144193ca84271f5": "Kostnad",
-  "fc41173bcd7495a4": "Andel",
-  "b4ae29a86f8a6ade": "Token",
-  "49c4cd88ca4d260a": "Ingen aktivitet i det här fönstret.",
-  "0a492183a4c7bb3d": "Utan pris",
   "7853bd9e23f25bb6": "Totalt",
   "873ae13250e5bc5c": "Alla miljöer",
   "e051bdc6c63a0b4b": "Inga miljöer anslutna.",
@@ -23262,5 +23245,41 @@
   "020d18c320e5dd3f": "Flytta ned",
   "f706aecb14cff5d5": ["Indata: ", ["tokens"], ", ", ["cached"], " cachade"],
   "4dfea773d58f15a8": ["Indata: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Utdata: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Utdata: ", ["tokens"]],
+  "a9346ae6fb2973e6": "Sessioner",
+  "84f46bbfb6d142e3": "Indata",
+  "0899e92869f142b6": "Totalt antal token",
+  "c4ca5ba3bd6676de": "Slut",
+  "fc2bd993269ed3e3": ["Beräknas ta slut om ", ["duration"]],
+  "499a5b6dcad1488a": ["I denna takt återstår ", ["remaining"], " % vid återställning"],
+  "213c490b6958a275": "Takt per timme",
+  "97a248caa9b0e32e": "Takt per dag",
+  "9b224856af5bcf72": "Snittförbrukning från periodens början till senaste mätningen.",
+  "59f0924692352b7e": "Idealisk",
+  "f4b78d5021cfa45d": "Takt som fördelar kvoten jämnt över perioden.",
+  "f2fedc12e936dbc5": "Hållbar",
+  "d4982688307c2e00": "Högsta snittakt från senaste mätningen som räcker till återställningen.",
+  "0328c53c6454ce91": "Risk",
+  "0d7cecfb8873b6c3": "I fas",
+  "f4425e923765f921": "Aktuella gränser",
+  "e9cf26974cf5da5e": "Aktiva timmar",
+  "9064e4d7d19a2d66": "Aktiva dagar",
+  "2f38cfc1dcf7a766": "Token per timme",
+  "fda19138319ca5ec": "Token per dag",
+  "cb7dc685fc404404": "Snitt per timme",
+  "f2f0613d6b86e8c5": "Snitt per dag",
+  "3e38a1728bc3bed7": "Resonemang",
+  "262be1dd6a9b9b88": "Föregående period",
+  "eed60eeb52660882": "Dölj jämförelse",
+  "6d25f5ffa11ab2ee": "Jämför med föregående 24 timmar",
+  "28d16dab7afc30c8": "Topp",
+  "357930f677a60e45": "Tokenanvändningen ökade medan den uppskattade kostnaden sjönk.",
+  "6a46665bf291e113": "Andel",
+  "8d06a816dd059bfb": "Inga token användes under perioden.",
+  "cdf7da8453321528": "Google",
+  "a89d7e8f81b14d7f": "Trådar med flest token",
+  "0b57e36c9a2d3cd2": "Läs in trådar",
+  "331b85ef6987137f": "Vissa trådar kunde inte läsas in.",
+  "6ae24721fb7b511a": "Turer utan fullständig tokenräkning utesluts.",
+  "0eb8bb054b4f68f3": "Inga trådar med registrerade token under perioden."
 }

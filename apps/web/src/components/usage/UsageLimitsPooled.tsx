@@ -1,3 +1,5 @@
+import { AstraLimitForecast } from "../../astra/AstraLimitForecast";
+import { useNowMinute } from "../../hooks/useNowMinute";
 import {
   CHATGPT_USAGE_URL,
   collectHttpQuotaSources,
@@ -16,10 +18,15 @@ import {
 import { T, Var, useGT, useMessages, plural, part } from "gt-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
-import { AlertTriangleIcon, ExternalLinkIcon, InfoIcon, TicketIcon } from "lucide-react";
+import {
+  AlertTriangleIcon,
+  Clock3Icon,
+  ExternalLinkIcon,
+  InfoIcon,
+  TicketIcon,
+} from "lucide-react";
 import {
   createContext,
-  Fragment,
   type ReactNode,
   type RefObject,
   use,
@@ -31,7 +38,12 @@ import {
 import { ensureLocalApi } from "../../localApi";
 import { useClientSettings, usePrimarySettings } from "../../hooks/useSettings";
 import { cn } from "../../lib/utils";
-import { formatUpcomingTimestamp } from "../../timestampFormat";
+import {
+  formatDateTimeTimestamp,
+  formatRelativeTimeLabel,
+  formatUpcomingTimestamp,
+} from "../../timestampFormat";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { providerClients } from "../settings/providerDriverMeta";
 import { RedactedSensitiveText } from "../settings/RedactedSensitiveText";
@@ -415,6 +427,31 @@ function SegmentTriggers({
   ]
     .filter(Boolean)
     .join(", ");
+  if (!showAccountName) {
+    return (
+      <PopoverTrigger
+        handle={popover}
+        payload={payload}
+        openOnHover
+        render={
+          <button
+            type="button"
+            aria-label={`${gt`Details`} · ${segmentLabel}`}
+            className="inline-flex cursor-pointer items-center justify-end gap-1 rounded-sm text-xs text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          />
+        }
+      >
+        <InfoIcon className="size-3.5" />
+        {gt`Details`}
+        {credits > 0 && (
+          <span className="inline-flex items-center gap-1">
+            <TicketIcon className="size-3" />
+            {credits}
+          </span>
+        )}
+      </PopoverTrigger>
+    );
+  }
   const showRefillHatch = remaining < 100 && Boolean(reset) && refillPercent > 0;
   const hatchWidth = Math.min(100 - remaining, refillPercent);
   // A bare 45° gradient repeats every 5√2px, so some stripes rasterize thinner; a whole-pixel tile doesn't.
@@ -484,18 +521,8 @@ function SegmentTriggers({
           {index}
         </span>
         <div className="relative hidden h-full min-w-0 items-center gap-1.5 overflow-hidden rounded-md px-2 text-xs @2xl/pool:flex">
-          {showAccountName ? (
-            <AccountName
-              account={account}
-              className="min-w-0 truncate font-medium text-foreground"
-            />
-          ) : null}
-          {/* A single-account bar repeats the headline percentage. */}
-          {showAccountName ? (
-            <span className="shrink-0 font-semibold text-foreground tabular-nums">
-              {usageLimitDisplayPercent(remaining, showUsed)}%
-            </span>
-          ) : null}
+          <AccountName account={account} className="min-w-0 truncate font-medium text-foreground" />
+          <span className="shrink-0 font-semibold text-foreground tabular-nums">{displayed}%</span>
           {resetsIn || credits ? (
             <span className="ms-auto flex min-w-0 items-center gap-1.5 overflow-hidden rounded-sm bg-background/85 px-1.5 py-0.5 text-2xs whitespace-nowrap text-foreground tabular-nums">
               {refillIn ?? ""}
@@ -601,7 +628,7 @@ function PoolBar({
   const restores = new Map(pool.resets.map((reset) => [reset.member.account.key, reset]));
   const gt = useGT();
   return (
-    <div className="@container/pool min-w-0">
+    <div className={pool.columns.length > 1 ? "@container/pool min-w-0" : "shrink-0"}>
       <div
         className="grid gap-x-1 gap-y-1"
         style={{ gridTemplateColumns: `repeat(${pool.columns.length}, minmax(0, 1fr))` }}
@@ -638,58 +665,133 @@ function PoolBar({
   );
 }
 
-function PoolWindowCard({
+function WindowGauge({
   pool,
-  color,
   now,
   label,
-  description,
+  selected,
+  onSelect,
 }: {
   readonly pool: LimitPoolWindow;
-  readonly color: string;
   readonly now: number;
   readonly label?: string | null | undefined;
-  readonly description?: string | undefined;
+  readonly selected: boolean;
+  readonly onSelect: () => void;
 }) {
   const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
+  const timestampFormat = usePrimarySettings((settings) => settings.timestampFormat);
+  const gt = useGT();
   const m = useMessages();
   const nextRefill = pool.resets.find((reset) => reset.at > now && reset.restoresPercent > 0);
+  const member = pool.columns.length === 1 ? pool.members[0] : undefined;
+  const reset = member?.window.resetsAt ?? nextRefill?.member.window.resetsAt;
+  const value = usageLimitDisplayPercent(pool.remainingPercent, showUsed);
+  const button = (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onSelect}
+      className="flex min-w-0 cursor-pointer flex-col gap-1 rounded-md text-left text-xs text-muted-foreground outline-ring hover:text-foreground aria-pressed:text-foreground"
+    >
+      <span className="flex max-w-full items-center gap-1.5 font-medium">
+        <span className="truncate">{label ?? pool.label}</span>
+        {selected && (
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-(--usage-accent)" />
+        )}
+      </span>
+      <span className="flex flex-wrap items-baseline gap-x-1.5">
+        <span className="text-3xl font-medium tracking-tight">{value}%</span>
+        {showUsed ? (
+          <T context="consumed usage percentage">used</T>
+        ) : (
+          <T context="remaining usage percentage">left</T>
+        )}
+      </span>
+      <span className="my-1 h-1 w-full overflow-hidden rounded-full bg-foreground/10">
+        <span
+          className={cn(
+            "block h-full rounded-full",
+            pool.remainingPercent <= 10
+              ? "bg-error"
+              : pool.remainingPercent <= 20
+                ? "bg-warning"
+                : "bg-(--usage-accent)",
+          )}
+          style={{ width: `${value}%` }}
+        />
+      </span>
+      <span className="text-muted-foreground">
+        {member ? (
+          formatResetsIn(member.window, now, m)
+        ) : nextRefill ? (
+          <T context="usage limit refill">
+            <span className="font-medium text-foreground">
+              ↻ +<Var>{nextRefill.restoresPercent}</Var>%
+            </span>{" "}
+            in <Var>{formatDuration(nextRefill.at - now, m)}</Var>
+          </T>
+        ) : null}
+      </span>
+    </button>
+  );
+  return reset ? (
+    <SharedTooltipTrigger
+      render={button}
+      label={gt`Resets ${{ time: formatDateTimeTimestamp(reset, timestampFormat) }}`}
+    />
+  ) : (
+    button
+  );
+}
+
+function WindowDetails({
+  pool,
+  now,
+  color,
+}: {
+  pool: LimitPoolWindow;
+  now: number;
+  color: string;
+}) {
+  const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
+  const member = pool.columns.length === 1 ? pool.members[0] : undefined;
+  const m = useMessages();
+  const gt = useGT();
+  const timestampFormat = usePrimarySettings((settings) => settings.timestampFormat);
+  const checkedAt = member?.account.limits.checkedAt;
   return (
-    <div className="grid items-center gap-x-6 gap-y-3 rounded-lg border border-border/60 p-4 md:grid-cols-[11rem_minmax(0,1fr)]">
-      <div className="flex flex-col gap-1">
-        {label !== null ? (
-          <span className="text-sm font-medium text-foreground">{label ?? pool.label}</span>
-        ) : null}
-        <span className="flex items-baseline gap-2">
-          <span className="text-3xl font-semibold text-foreground tabular-nums">
-            {usageLimitDisplayPercent(pool.remainingPercent, showUsed)}%
-          </span>
-          <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <span>
-              {showUsed ? (
-                <T context="consumed usage percentage">used</T>
-              ) : (
-                <T context="remaining usage percentage">left</T>
-              )}
-            </span>
-            {pool.pace ? <PaceIcon pace={pool.pace} /> : null}
-          </span>
+    <div className="border-t border-border pt-3">
+      <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span className="inline-flex min-w-0 items-center gap-1.5">
+          <span className="truncate">{pool.label}</span>
+          {pool.pace && <PaceIcon pace={pool.pace} />}
         </span>
-        {nextRefill && pool.columns.length > 1 ? (
-          <span className="text-xs text-muted-foreground tabular-nums">
-            <T context="usage limit refill">
-              <span className="font-medium text-foreground">
-                ↻ +<Var>{nextRefill.restoresPercent}</Var>%
-              </span>{" "}
-              in <Var>{formatDuration(nextRefill.at - now, m)}</Var>
-            </T>
-          </span>
-        ) : null}
+        <span className="shrink-0">
+          {showUsed
+            ? gt`${{ remaining: pool.remainingPercent }}% left`
+            : gt`${{ used: pool.usedPercent }}% used`}
+        </span>
       </div>
-      <PoolBar pool={pool} color={color} now={now} />
-      {description ? (
-        <p className="text-xs text-muted-foreground md:col-span-2">{description}</p>
-      ) : null}
+      {member && <AstraLimitForecast member={member} now={now} />}
+      <div
+        className={cn(
+          "mt-3",
+          member && "flex items-center justify-between gap-2 border-t border-border pt-3",
+        )}
+      >
+        {checkedAt && (
+          <SharedTooltipTrigger
+            label={formatDateTimeTimestamp(checkedAt, timestampFormat)}
+            render={
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground" />
+            }
+          >
+            <Clock3Icon className="size-3.5" />
+            {formatRelativeTimeLabel(checkedAt, now, m)}
+          </SharedTooltipTrigger>
+        )}
+        <PoolBar pool={pool} color={color} now={now} />
+      </div>
     </div>
   );
 }
@@ -764,45 +866,71 @@ function PoolSection({
   const color = barColor(pool.driver);
   const label = providerClients.get(pool.driver)?.label ?? String(pool.driver);
   const windows = displayLimitWindows(pool);
+  const [selection, setSelection] = useState<string | null>(null);
+  const keyOf = (window: LimitPoolWindow) => `${window.kind}:${window.id}`;
+  const active =
+    windows.find((window) => keyOf(window) === selection) ??
+    windows.reduce<LimitPoolWindow | undefined>(
+      (lowest, window) =>
+        !lowest || window.remainingPercent < lowest.remainingPercent ? window : lowest,
+      undefined,
+    );
   const m = useMessages();
+  const header = (
+    <div className="flex items-center gap-1">
+      <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+        <ProviderInstanceIcon
+          driverKind={pool.driver}
+          displayName={label}
+          indicatorBackground="var(--background)"
+          className="size-5"
+          iconClassName="size-4 text-foreground/80"
+        />
+        {label}
+      </h2>
+      {links.map((link) => (
+        <ExternalUsageInfo key={`${link.driver}:${link.url}`} link={link} />
+      ))}
+      {pool.accounts.length === 1 && pool.accounts[0]?.plan ? (
+        <span className="ms-auto truncate text-xs text-muted-foreground">
+          {pool.accounts[0].plan}
+        </span>
+      ) : null}
+    </div>
+  );
+  if (!active) return header;
+  const details = (window: LimitPoolWindow) =>
+    pool.driver === "cursor" ? cursorUsageWindowDetails(window.id, pool, m) : undefined;
+  const description = details(active)?.description;
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex items-center gap-1">
-        <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <ProviderInstanceIcon
-            driverKind={pool.driver}
-            displayName={label}
-            indicatorBackground="var(--background)"
-            className="size-5"
-            iconClassName="size-4 text-foreground/80"
+    <section
+      className={cn(
+        "min-w-0 space-y-4 rounded-xl border border-border bg-card p-4 tabular-nums [--usage-accent:var(--color-teal-700)] dark:[--usage-accent:var(--color-teal-300)]",
+        pool.accounts.length > 1 ? "col-span-full" : "only:max-w-md",
+      )}
+    >
+      {header}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-4">
+        {windows.map((window) => (
+          <WindowGauge
+            key={keyOf(window)}
+            pool={window}
+            now={now}
+            label={details(window)?.label}
+            selected={active === window}
+            onSelect={() => setSelection(keyOf(window))}
           />
-          {label}
-        </h2>
-        {links.map((link) => (
-          <ExternalUsageInfo key={`${link.driver}:${link.url}`} link={link} />
         ))}
       </div>
-      {windows.map((window) => {
-        const details =
-          pool.driver === "cursor" ? cursorUsageWindowDetails(window.id, pool, m) : undefined;
-        return (
-          <PoolWindowCard
-            key={`${window.kind}:${window.id}`}
-            pool={window}
-            color={color}
-            now={now}
-            label={details?.label}
-            description={details?.description}
-          />
-        );
-      })}
+      {description && <p className="text-xs text-muted-foreground">{description}</p>}
+      <WindowDetails key={keyOf(active)} pool={active} now={now} color={color} />
     </section>
   );
 }
 
 export function UsageLimitsPooled({
   presentations,
-  now,
+  now: openedAt,
 }: {
   readonly presentations: Parameters<typeof collectLimitAccounts>[0];
   readonly now: number;
@@ -810,6 +938,7 @@ export function UsageLimitsPooled({
   const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
   const gt = useGT();
   const m = useMessages();
+  const now = Math.max(openedAt, Date.parse(useNowMinute() + ":00Z"));
   const [segmentPopover] = useState(() => PopoverCreateHandle<SegmentPayload>());
   const segmentPopoverActions = useRef<PopoverPrimitive.Root.Actions | null>(null);
   const pools = collectLimitPools(collectLimitAccounts(presentations), now);
@@ -830,15 +959,16 @@ export function UsageLimitsPooled({
         </p>
       ) : null}
       <SegmentPopoverContext value={segmentPopover}>
-        {pools.map((pool) => (
-          <Fragment key={pool.driver}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4">
+          {pools.map((pool) => (
             <PoolSection
+              key={pool.driver}
               pool={pool}
               now={now}
               links={externalLinks.filter((link) => link.driver === pool.driver)}
             />
-          </Fragment>
-        ))}
+          ))}
+        </div>
       </SegmentPopoverContext>
       <Popover handle={segmentPopover} actionsRef={segmentPopoverActions}>
         {({ payload }) =>

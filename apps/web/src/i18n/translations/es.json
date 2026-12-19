@@ -15942,7 +15942,16 @@
   "e05df18a60c4310e": "Política compartida",
   "1a242d5421628927": "Controla si el trabajo en segundo plano puede ejecutarse cuando vence un intervalo suscrito.",
   "77fdf9a4e5c0285d": "Actualiza en segundo plano el estado de las ramas remotas.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de estado de los proveedores",
   "bae66b38e31db722": "Actualiza la disponibilidad, las versiones y el estado de autenticación de los proveedores. Las actualizaciones del catálogo de modelos siguen a las comprobaciones de actualización de proveedores.",
   "4105164e21ea3baf": "Monitor de energía del host",
@@ -16262,7 +16271,6 @@
     " para usar el dictado con OpenRouter."
   ],
   "d7acad5dde4c1d1b": "Buscando una clave de API…",
-  "8257030da7a4ad4e": "Modelo",
   "e3202f9db28aaf1c": [
     "Pide a un administrador de ",
     {
@@ -22111,7 +22119,7 @@
     }
   ],
   "982fab1ffc4881b4": [["label"], " (", ["shortcut"], ")"],
-  "8b0f4fd2fc72dc41": ["Del ", ["start"], " al ", ["end"]],
+  "8b0f4fd2fc72dc41": [["start"], " – ", ["end"]],
   "40093c0b46900f0d": "Ruta de navegación de uso",
   "5adbe01453656c71": "Periodo de uso",
   "8751a5e7387b6e20": "Métrica de uso",
@@ -22122,46 +22130,14 @@
   "748868c96e771b99": "Selecciona un entorno para ver los límites.",
   "9f69134e21a5865e": "Selecciona un entorno para ver el uso.",
   "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
-  "fb8d1b27c581abb5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " sesión"],
-        "other": [["formatted"], " sesiones"]
-      }
-    ]
-  ],
   "d818fe0e2e529c56": "Estimación de API",
-  "5966626a3cd05f14": "Detalles del uso sin precio",
-  "a9f93d88f46da966": [
-    ["share"],
-    " del coste · ",
-    ["tokens"],
-    " ",
-    [
-      "n",
-      "plural",
-      {
-        "one": "token",
-        "other": "tokens"
-      }
-    ]
-  ],
-  "537e46319d96bb6d": [["share"], " de los tokens · ", ["cost"]],
-  "68fe54fc4a6d82fb": "Tokens procesados por hora",
   "f1c45cccbcfd7a51": "Coste por hora",
-  "0c581a229e4b9f18": "Tokens procesados por día",
   "49d64133cd934a93": "Coste por día",
-  "1970dd579f8318a4": "Tokens procesados",
   "30337227be32fc13": "Entrada en caché",
   "75c9bfc379dc7215": "Entrada sin caché",
-  "4d2f2a8680252882": "Salida",
   "3871b65032981a52": "Ahorro por caché",
-  "d31a081b889a9bd7": "Desglose de uso",
   "867635f7b1a0258b": "Hora",
   "1a0bf0162853daed": "Día",
-  "0aa37dcd9bafb7d8": "Desglose de uso por tiempo",
   "59e2cb8caa77614c": [
     "Contado una sola vez entre los entornos que comparten un directorio de transcripciones: ",
     ["sources"]
@@ -22201,13 +22177,7 @@
     " registros sin precio."
   ],
   "6753deea17e91bf5": "Uso compartido de ChatGPT",
-  "b3481abb98960bd9": "Totales",
   "8a86175b5560c0b4": "Desglose",
-  "f144193ca84271f5": "Coste",
-  "fc41173bcd7495a4": "Proporción",
-  "b4ae29a86f8a6ade": "Tokens",
-  "49c4cd88ca4d260a": "No hay actividad en esta ventana.",
-  "0a492183a4c7bb3d": "Sin precio",
   "7853bd9e23f25bb6": "Total",
   "873ae13250e5bc5c": "Todos los entornos",
   "e051bdc6c63a0b4b": "No hay entornos conectados.",
@@ -23421,5 +23391,41 @@
   "020d18c320e5dd3f": "Bajar",
   "f706aecb14cff5d5": ["Entrada: ", ["tokens"], ", ", ["cached"], " en caché"],
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Salida: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Salida: ", ["tokens"]],
+  "a9346ae6fb2973e6": "Sesiones",
+  "84f46bbfb6d142e3": "Entrada",
+  "0899e92869f142b6": "Tokens totales",
+  "c4ca5ba3bd6676de": "Agotado",
+  "fc2bd993269ed3e3": ["Se estima que se agotará en ", ["duration"]],
+  "499a5b6dcad1488a": ["A este ritmo, quedará un ", ["remaining"], "% al reiniciarse"],
+  "213c490b6958a275": "Ritmo por hora",
+  "97a248caa9b0e32e": "Ritmo diario",
+  "9b224856af5bcf72": "Consumo medio desde el inicio del periodo hasta la última lectura.",
+  "59f0924692352b7e": "Ideal",
+  "f4b78d5021cfa45d": "Ritmo que reparte toda la cuota por igual durante el periodo.",
+  "f2fedc12e936dbc5": "Sostenible",
+  "d4982688307c2e00": "Ritmo medio máximo desde la última lectura hasta el reinicio sin agotar la cuota antes.",
+  "0328c53c6454ce91": "En riesgo",
+  "0d7cecfb8873b6c3": "Con margen",
+  "f4425e923765f921": "Límites actuales",
+  "e9cf26974cf5da5e": "Horas activas",
+  "9064e4d7d19a2d66": "Días activos",
+  "2f38cfc1dcf7a766": "Tokens por hora",
+  "fda19138319ca5ec": "Tokens por día",
+  "cb7dc685fc404404": "Media por hora",
+  "f2f0613d6b86e8c5": "Media diaria",
+  "3e38a1728bc3bed7": "Razonamiento",
+  "262be1dd6a9b9b88": "Periodo anterior",
+  "eed60eeb52660882": "Ocultar comparación",
+  "6d25f5ffa11ab2ee": "Comparar con las 24 horas anteriores",
+  "28d16dab7afc30c8": "Pico",
+  "357930f677a60e45": "Aumentó el uso de tokens, pero bajó el coste estimado.",
+  "6a46665bf291e113": "Porcentaje",
+  "8d06a816dd059bfb": "No hubo consumo de tokens en este periodo.",
+  "cdf7da8453321528": "Google",
+  "a89d7e8f81b14d7f": "Conversaciones con más tokens",
+  "0b57e36c9a2d3cd2": "Cargar conversaciones",
+  "331b85ef6987137f": "No se pudieron cargar algunas conversaciones.",
+  "6ae24721fb7b511a": "Se excluyen los turnos sin recuentos completos de tokens.",
+  "0eb8bb054b4f68f3": "No hay conversaciones con tokens registrados en este periodo."
 }

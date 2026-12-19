@@ -84,14 +84,18 @@ function environment(id: string, usageSummary: UsageSummary): EnvironmentUsage {
 describe("mergeUsage", () => {
   it("counts a shared transcript directory once", () => {
     const shared = { provider: "claude" as const, hostId: "mac", homePath: "/home/theo/.claude" };
+    const hour = bucket({ hourStart: "2026-08-07T12:00:00.000Z" });
     const merged = mergeUsage(
       [
-        environment("env-a", summary([bucket()], [shared])),
-        environment("env-b", summary([bucket()], [shared])),
+        environment("env-a", summary([hour], [shared])),
+        environment("env-b", summary([hour], [shared])),
       ],
       USAGE_CONTRACT_VERSION,
     );
 
+    expect(merged.hourly).toMatchObject([
+      { totalTokens: 1160, outputTokens: 50, cachedInputTokens: 1000, cacheCreationTokens: 10 },
+    ]);
     expect(merged.costUsd).toBe(10);
     expect(merged.records).toBe(5);
     expect(merged.sessions).toBe(1);
@@ -231,6 +235,16 @@ describe("mergeUsage", () => {
       expect(merged.costUsd).toBe(13);
       expect(merged.records).toBe(6);
       expect(merged.sessions).toBe(2);
+      expect(
+        merged.daily.map(({ outputTokens, cachedInputTokens, cacheCreationTokens }) => [
+          outputTokens,
+          cachedInputTokens,
+          cacheCreationTokens,
+        ]),
+      ).toEqual([
+        [50, 1000, 10],
+        [50, 1000, 10],
+      ]);
       expect(merged.daily.map(({ day, costUsd }) => [day, costUsd])).toEqual([
         ["2026-08-07", 10],
         ["2026-08-08", 3],

@@ -3,6 +3,7 @@ import {
   AuthProvidersManageScope,
   AuthDiagnosticsReadScope,
   USAGE_CONTRACT_VERSION,
+  UsageDay,
   type EnvironmentId,
   type UsageBucket,
   type UsageAccessRequest,
@@ -20,6 +21,7 @@ import { msg } from "gt-react";
 import { useState } from "react";
 
 import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@t3tools/shared/usageMerge";
+import { makeWindow } from "@t3tools/shared/usageFormat";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";
@@ -104,6 +106,8 @@ const usageByWindowAtom = Atom.family((windowKey: string) =>
 
 export interface UsageView {
   readonly merged: MergedUsage;
+  readonly previous: MergedUsage | null;
+  readonly comparing: boolean;
   readonly environments: readonly EnvironmentUsageStatus[];
   readonly selectedEnvironments: readonly EnvironmentUsageStatus[];
   readonly isPending: boolean;
@@ -175,13 +179,32 @@ function deriveSelection(
   environments: readonly EnvironmentUsageStatus[],
   selectedEnvironmentIds: ReadonlySet<EnvironmentId> | null,
   hiddenProviders: ReadonlySet<UsageProviderKind>,
+  priorEnvironments: readonly EnvironmentUsageStatus[],
 ) {
-  const selectedEnvironments =
+  const select = (items: readonly EnvironmentUsageStatus[]) =>
     selectedEnvironmentIds === null
-      ? environments
-      : environments.filter((environment) => selectedEnvironmentIds.has(environment.environmentId));
+      ? items
+      : items.filter((env) => selectedEnvironmentIds.has(env.environmentId));
+  const selectedEnvironments = select(environments);
+  const prior = select(priorEnvironments);
+  const comparable =
+    prior.length > 0 &&
+    prior.length === selectedEnvironments.length &&
+    [...selectedEnvironments, ...prior].every(
+      (env) =>
+        env.summary?.contractVersion === USAGE_CONTRACT_VERSION &&
+        !env.error &&
+        !env.summary.sources.some(
+          (source) =>
+            !hiddenProviders.has(source.fingerprint.provider) &&
+            (source.refreshing || source.status === "failed" || source.status === "partial"),
+        ),
+    );
   return {
     environments,
+    priorEnvironments,
+    comparing: prior.some((env) => env.isPending),
+    previous: comparable ? mergeAnsweredUsage(withoutProviders(prior, hiddenProviders)) : null,
     selectedEnvironmentIds,
     hiddenProviders,
     selectedEnvironments,
@@ -189,10 +212,27 @@ function deriveSelection(
   };
 }
 
+const noComparison = Atom.make<readonly EnvironmentUsageStatus[]>([]);
+
+function comparisonRange(input: UsageSummaryInput) {
+  if (input.resolution === "hour") {
+    return input.sinceTime ? makeWindow(1, new Date(input.sinceTime), "hour") : null;
+  }
+  // Shift calendar dates in UTC so a DST change cannot overlap the two windows.
+  const start = Date.parse(input.sinceDay);
+  const daysMs = Date.parse(input.untilDay) - start + 86_400_000;
+  return {
+    ...input,
+    sinceDay: UsageDay.make(new Date(start - daysMs).toISOString().slice(0, 10)),
+    untilDay: UsageDay.make(new Date(start - 86_400_000).toISOString().slice(0, 10)),
+  };
+}
+
 export function useUsage(
   input: UsageSummaryInput,
   selectedEnvironmentIds: ReadonlySet<EnvironmentId> | null = null,
   hiddenProviders: ReadonlySet<UsageProviderKind> = NO_HIDDEN_PROVIDERS,
+  compare = false,
 ): UsageView {
   const windowKey = JSON.stringify({
     sinceDay: input.sinceDay,
@@ -204,35 +244,66 @@ export function useUsage(
   });
   const atom = usageByWindowAtom(windowKey);
   const environments = useAtomValue(atom);
+  // Session counts are distinct over the full request, not additive across buckets.
+  const priorWindow =
+    compare &&
+    environments.some((env) => env.summary !== null) &&
+    environments.every((env) => !env.isPending || env.summary !== null)
+      ? comparisonRange(input)
+      : null;
+  const priorEnvironments = useAtomValue(
+    priorWindow ? usageByWindowAtom(JSON.stringify(priorWindow)) : noComparison,
+  );
   // Identity-based render sync needs a derivation retained by inputs across renders.
   const [derived, setDerived] = useState(() =>
-    deriveSelection(environments, selectedEnvironmentIds, hiddenProviders),
+    deriveSelection(environments, selectedEnvironmentIds, hiddenProviders, priorEnvironments),
   );
   let current = derived;
   if (
     derived.environments !== environments ||
+    derived.priorEnvironments !== priorEnvironments ||
     !sameSet(derived.selectedEnvironmentIds, selectedEnvironmentIds) ||
     !sameSet(derived.hiddenProviders, hiddenProviders)
   ) {
-    current = deriveSelection(environments, selectedEnvironmentIds, hiddenProviders);
+    current = deriveSelection(
+      environments,
+      selectedEnvironmentIds,
+      hiddenProviders,
+      priorEnvironments,
+    );
     setDerived(current);
   }
   const { selectedEnvironments, merged } = current;
 
-  const refresh = (nextInput?: UsageSummaryInput) =>
-    refreshUsage({
+  const refresh = async (nextInput = input) => {
+    const environmentIds = selectedEnvironments
+      .filter(
+        (environment) =>
+          environment.canReadDiagnostics &&
+          readEnvironmentScope(environment.environmentId, AuthDiagnosticsReadScope),
+      )
+      .map(({ environmentId }) => environmentId);
+    await refreshUsage({
       registry: appAtomRegistry,
       server: serverEnvironment,
       presentations: environmentPresentations,
-      environmentIds: selectedEnvironments
-        .filter(
-          (environment) =>
-            environment.canReadDiagnostics &&
-            readEnvironmentScope(environment.environmentId, AuthDiagnosticsReadScope),
-        )
-        .map(({ environmentId }) => environmentId),
-      input: nextInput ?? (JSON.parse(windowKey) as UsageSummaryInput),
+      environmentIds,
+      input: nextInput,
     });
+    const prior = compare ? comparisonRange(nextInput) : null;
+    if (!prior) return;
+    for (const environmentId of environmentIds) {
+      appAtomRegistry.refresh(
+        serverEnvironment.usageSummary({
+          environmentId,
+          input: usageSummaryInput(
+            prior,
+            appAtomRegistry.get(serverEnvironment.usageModelFilterAtom(environmentId)),
+          ),
+        }),
+      );
+    }
+  };
 
   const answeredCount = selectedEnvironments.filter(
     (environment) => environment.summary !== null,
@@ -275,6 +346,8 @@ export function useUsage(
 
   return {
     merged,
+    previous: current.previous,
+    comparing: current.comparing,
     environments,
     selectedEnvironments,
     isPending,

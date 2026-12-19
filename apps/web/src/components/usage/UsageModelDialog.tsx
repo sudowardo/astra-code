@@ -122,18 +122,21 @@ export function UsageModelDialog({
               {costUnknown ? null : (
                 <UsageShareBar
                   label={gt`Cost by type`}
+                  unit="usd"
                   segments={costTypeSegments(usage.categoryCost)}
                   format={(value: number) => formatUsd(value, locale)}
                 />
               )}
               <UsageShareBar
                 label={gt`Tokens by type`}
+                unit="tokens"
                 segments={tokenTypeSegments(model.tokens)}
                 format={(value) => formatTokens(value, locale)}
               />
               {usage.speedCost.fast + usage.speedCost.ultrafast > 0 ? (
                 <UsageShareBar
                   label={gt`Cost by speed`}
+                  unit="usd"
                   segments={speedCostSegments(usage.speedCost)}
                   format={(value: number) => formatUsd(value, locale)}
                   aside={<SpeedPremium premiumUsd={usage.speedCost.premium} />}

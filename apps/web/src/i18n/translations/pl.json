@@ -17295,7 +17295,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -17654,7 +17659,6 @@
     " aby korzystać z dyktowania OpenRouter."
   ],
   "d7acad5dde4c1d1b": "Sprawdzanie klucza API…",
-  "8257030da7a4ad4e": "Model",
   "e3202f9db28aaf1c": [
     "Poproś administratora w ",
     {
@@ -23762,50 +23766,14 @@
   "748868c96e771b99": "Wybierz środowisko, aby zobaczyć limity.",
   "9f69134e21a5865e": "Wybierz środowisko, aby zobaczyć użycie.",
   "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
-  "fb8d1b27c581abb5": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["formatted"], " sesje"],
-        "many": [["formatted"], " sesji"],
-        "one": [["formatted"], " sesja"],
-        "other": [["formatted"], " sesji"]
-      }
-    ]
-  ],
   "d818fe0e2e529c56": "Szacunkowe API",
-  "5966626a3cd05f14": "Szczegóły użycia bez ceny",
-  "a9f93d88f46da966": [
-    ["share"],
-    " kosztu · ",
-    ["tokens"],
-    " ",
-    [
-      "n",
-      "plural",
-      {
-        "few": "tokeny",
-        "many": "tokenów",
-        "one": "token",
-        "other": "tokena"
-      }
-    ]
-  ],
-  "537e46319d96bb6d": [["share"], " tokenów · ", ["cost"]],
-  "68fe54fc4a6d82fb": "Godzinowo przetworzone tokeny",
   "f1c45cccbcfd7a51": "Koszt godzinowy",
-  "0c581a229e4b9f18": "Dziennie przetworzone tokeny",
   "49d64133cd934a93": "Koszt dzienny",
-  "1970dd579f8318a4": "Przetworzone tokeny",
   "30337227be32fc13": "Wejście z cache",
-  "75c9bfc379dc7215": "Wejście bez cache",
-  "4d2f2a8680252882": "Wyjście",
+  "75c9bfc379dc7215": "Wejście poza pamięcią podręczną",
   "3871b65032981a52": "Oszczędności cache",
-  "d31a081b889a9bd7": "Podział użycia",
   "867635f7b1a0258b": "Godzina",
   "1a0bf0162853daed": "Dzień",
-  "0aa37dcd9bafb7d8": "Podział użycia w czasie",
   "59e2cb8caa77614c": [
     "Liczone raz w środowiskach współdzielących katalog transkrypcji: ",
     ["sources"]
@@ -23849,13 +23817,7 @@
     " rekordy bez ceny."
   ],
   "6753deea17e91bf5": "Współdzielone użycie ChatGPT",
-  "b3481abb98960bd9": "Sumy",
   "8a86175b5560c0b4": "Podział",
-  "f144193ca84271f5": "Koszt",
-  "fc41173bcd7495a4": "Udział",
-  "b4ae29a86f8a6ade": "Tokeny",
-  "49c4cd88ca4d260a": "Brak aktywności w tym oknie.",
-  "0a492183a4c7bb3d": "Bez ceny",
   "7853bd9e23f25bb6": "Razem",
   "873ae13250e5bc5c": "Wszystkie środowiska",
   "e051bdc6c63a0b4b": "Brak połączonych środowisk.",
@@ -25067,5 +25029,41 @@
   "020d18c320e5dd3f": "Przenieś niżej",
   "f706aecb14cff5d5": ["Wejście: ", ["tokens"], ", ", ["cached"], " z pamięci podręcznej"],
   "4dfea773d58f15a8": ["Wejście: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]],
+  "a9346ae6fb2973e6": "Sesje",
+  "84f46bbfb6d142e3": "Wejście",
+  "0899e92869f142b6": "Tokeny ogółem",
+  "c4ca5ba3bd6676de": "Wyczerpano",
+  "fc2bd993269ed3e3": ["Przewidywane wyczerpanie za ", ["duration"]],
+  "499a5b6dcad1488a": ["W tym tempie w chwili resetu pozostanie ", ["remaining"], "%"],
+  "213c490b6958a275": "Tempo godzinowe",
+  "97a248caa9b0e32e": "Tempo dzienne",
+  "9b224856af5bcf72": "Średnie zużycie od początku okresu do ostatniego pomiaru.",
+  "59f0924692352b7e": "Idealne",
+  "f4b78d5021cfa45d": "Tempo równomiernego wykorzystania limitu w całym okresie.",
+  "f2fedc12e936dbc5": "Bezpieczne",
+  "d4982688307c2e00": "Maksymalne średnie tempo od ostatniego pomiaru pozwalające dotrwać do resetu.",
+  "0328c53c6454ce91": "Ryzyko",
+  "0d7cecfb8873b6c3": "W normie",
+  "f4425e923765f921": "Aktualne limity",
+  "e9cf26974cf5da5e": "Aktywne godziny",
+  "9064e4d7d19a2d66": "Aktywne dni",
+  "2f38cfc1dcf7a766": "Tokeny na godzinę",
+  "fda19138319ca5ec": "Tokeny na dzień",
+  "cb7dc685fc404404": "Średnia na godzinę",
+  "f2f0613d6b86e8c5": "Średnia dzienna",
+  "3e38a1728bc3bed7": "Rozumowanie",
+  "262be1dd6a9b9b88": "Poprzedni okres",
+  "eed60eeb52660882": "Ukryj porównanie",
+  "6d25f5ffa11ab2ee": "Porównaj z poprzednimi 24 godzinami",
+  "28d16dab7afc30c8": "Szczyt",
+  "357930f677a60e45": "Zużycie tokenów wzrosło, ale szacowany koszt spadł.",
+  "6a46665bf291e113": "Udział",
+  "8d06a816dd059bfb": "Brak zużycia tokenów w tym okresie.",
+  "cdf7da8453321528": "Google",
+  "a89d7e8f81b14d7f": "Wątki z największym zużyciem tokenów",
+  "0b57e36c9a2d3cd2": "Wczytaj wątki",
+  "331b85ef6987137f": "Nie udało się wczytać niektórych wątków.",
+  "6ae24721fb7b511a": "Pominięto tury bez pełnej liczby tokenów.",
+  "0eb8bb054b4f68f3": "Brak wątków z zarejestrowanymi tokenami w tym okresie."
 }

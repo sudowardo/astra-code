@@ -2,6 +2,7 @@ import { formatPercent } from "@t3tools/shared/usageFormat";
 import { useLocale, useMessages, type Msg } from "gt-react";
 import type { ReactNode } from "react";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { UsageTooltip, tooltipTokens } from "./UsageTooltip";
 
 export interface ShareSegment {
   readonly label: string | Msg;
@@ -13,15 +14,18 @@ export function UsageShareBar({
   label,
   segments,
   format,
+  unit,
   aside,
 }: {
   readonly label: string;
   readonly segments: readonly ShareSegment[];
   readonly format: (value: number) => string;
+  readonly unit: "tokens" | "usd";
   readonly aside?: ReactNode;
 }) {
   const m = useMessages();
   const locale = useLocale();
+  const tipValue = unit === "usd" ? format : tooltipTokens;
   const visible = segments.filter((segment) => segment.value > 0);
   const total = visible.reduce((sum, segment) => sum + segment.value, 0);
   if (total <= 0) return null;
@@ -48,10 +52,11 @@ export function UsageShareBar({
               />
             }
             label={
-              <>
-                {m(segment.label)} · {format(segment.value)} ·{" "}
-                {formatPercent(segment.value / total, undefined, locale)}
-              </>
+              <UsageTooltip
+                title={m(segment.label)}
+                value={formatPercent(segment.value / total, 1, locale)}
+                rows={[[label, tipValue(segment.value)]]}
+              />
             }
           />
         ))}

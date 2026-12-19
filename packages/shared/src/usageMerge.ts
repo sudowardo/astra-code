@@ -44,18 +44,17 @@ export function isModelCostUnknown(model: ModelTotals): boolean {
 }
 
 export interface DailyTotals {
+  readonly cacheCreationTokens: number;
+  readonly outputTokens: number;
+  readonly cachedInputTokens: number;
   readonly day: string;
   readonly costUsd: number;
   readonly totalTokens: number;
   readonly byProvider: ReadonlyMap<UsageProviderKind, { costUsd: number; totalTokens: number }>;
 }
 
-export interface HourlyTotals {
-  readonly day: string;
+export interface HourlyTotals extends DailyTotals {
   readonly hourStart: string;
-  readonly costUsd: number;
-  readonly totalTokens: number;
-  readonly byProvider: ReadonlyMap<UsageProviderKind, { costUsd: number; totalTokens: number }>;
 }
 
 export interface CostQuality {
@@ -396,6 +395,9 @@ export function mergeUsage(
   const dailyAccumulator = new Map<
     string,
     {
+      cacheCreationTokens: number;
+      outputTokens: number;
+      cachedInputTokens: number;
       costUsd: number;
       totalTokens: number;
       byProvider: Map<UsageProviderKind, { costUsd: number; totalTokens: number }>;
@@ -404,6 +406,9 @@ export function mergeUsage(
   const hourlyAccumulator = new Map<
     string,
     {
+      cacheCreationTokens: number;
+      outputTokens: number;
+      cachedInputTokens: number;
       day: string;
       hourStart: string;
       costUsd: number;
@@ -505,12 +510,18 @@ export function mergeUsage(
       modelAccumulator.set(modelKey, model);
 
       const day = dailyAccumulator.get(bucket.day) ?? {
+        outputTokens: 0,
+        cachedInputTokens: 0,
+        cacheCreationTokens: 0,
         costUsd: 0,
         totalTokens: 0,
         byProvider: new Map<UsageProviderKind, { costUsd: number; totalTokens: number }>(),
       };
       day.costUsd += bucket.costUsd;
       day.totalTokens += tokens;
+      day.outputTokens += bucket.totals.outputTokens;
+      day.cachedInputTokens += bucket.totals.cachedInputTokens;
+      day.cacheCreationTokens += bucket.totals.cacheCreationTokens;
       const dayProvider = day.byProvider.get(bucket.provider) ?? { costUsd: 0, totalTokens: 0 };
       dayProvider.costUsd += bucket.costUsd;
       dayProvider.totalTokens += tokens;
@@ -519,6 +530,9 @@ export function mergeUsage(
 
       if (bucket.hourStart !== undefined) {
         const hour = hourlyAccumulator.get(bucket.hourStart) ?? {
+          outputTokens: 0,
+          cachedInputTokens: 0,
+          cacheCreationTokens: 0,
           day: bucket.day,
           hourStart: bucket.hourStart,
           costUsd: 0,
@@ -527,6 +541,9 @@ export function mergeUsage(
         };
         hour.costUsd += bucket.costUsd;
         hour.totalTokens += tokens;
+        hour.outputTokens += bucket.totals.outputTokens;
+        hour.cachedInputTokens += bucket.totals.cachedInputTokens;
+        hour.cacheCreationTokens += bucket.totals.cacheCreationTokens;
         const hourProvider = hour.byProvider.get(bucket.provider) ?? {
           costUsd: 0,
           totalTokens: 0,
@@ -571,6 +588,9 @@ export function mergeUsage(
   const daily: DailyTotals[] = [...dailyAccumulator.entries()]
     .map(([day, totals]) => ({
       day,
+      outputTokens: totals.outputTokens,
+      cachedInputTokens: totals.cachedInputTokens,
+      cacheCreationTokens: totals.cacheCreationTokens,
       costUsd: totals.costUsd,
       totalTokens: totals.totalTokens,
       byProvider: totals.byProvider,
