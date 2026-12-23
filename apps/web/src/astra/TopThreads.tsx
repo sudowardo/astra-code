@@ -16,7 +16,7 @@ import { UsageTooltip, tooltipTokens } from "../components/usage/UsageTooltip";
 import { PROVIDER_PRESENTATION } from "../components/usage/usageProviders";
 import { useEnvironmentsWithScope } from "../state/session";
 import { liveShellEnvironmentIdsAtom } from "../state/shell";
-import type { EnvironmentUsageStatus } from "../state/usage";
+import type { EnvironmentUsageStatus } from "@t3tools/client-runtime/state/usage-selection";
 import { buildThreadRouteParams } from "../threadRoutes";
 import { ModelVendorIcon } from "./ModelDistribution";
 import { threadPricer } from "./threadCost";
