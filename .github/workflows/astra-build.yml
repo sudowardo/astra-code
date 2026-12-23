@@ -1,0 +1,61 @@
+name: Astra Desktop frontend
+
+on:
+  push:
+    branches: [astra]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: astra-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    if: github.repository == 'sudowardo/astra-code' && github.ref == 'refs/heads/astra'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # The upstream package manifests still carry the previous version on release tags.
+      APP_VERSION: "0.1.17"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --frozen-lockfile --filter @t3tools/monorepo --filter @t3tools/web... --filter @t3tools/scripts...
+
+      - name: Test Astra
+        working-directory: apps/web
+        run: vp test run --project unit src/astra/limitForecast.test.ts src/astra/threadCost.test.ts src/themeBoot.test.ts
+
+      - name: Build web
+        working-directory: apps/web
+        run: vp build
+
+      - name: Package and verify frontend
+        working-directory: apps/web/dist
+        run: |
+          set -euo pipefail
+          test -s index.html
+          grep -q 'astra' index.html
+          test -d assets
+          zip -qr "$RUNNER_TEMP/astra.zip" .
+          cd "$RUNNER_TEMP"
+          unzip -tq astra.zip
+          unzip -p astra.zip index.html | cmp - "$GITHUB_WORKSPACE/apps/web/dist/index.html"
+          sha256sum astra.zip > astra.zip.sha256
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "astra-$APP_VERSION-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" \
+            "$RUNNER_TEMP/astra.zip" "$RUNNER_TEMP/astra.zip.sha256" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Astra for T3 Code $APP_VERSION · Build $GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
+            --notes "Extract astra.zip and select the folder containing index.html in View → Use Custom Frontend. Source: $GITHUB_SHA."
